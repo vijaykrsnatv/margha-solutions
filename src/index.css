@@ -1,0 +1,119 @@
+/* ===== Global Reset ===== */
+:root {
+  /* Colors - Beige & Green Theme */
+  --beige-light: #f3efdf;
+  --beige-medium: #efe8d4;
+  --beige-dark: #e8ddc2;
+
+  --green-deep: #20413A;
+  --green-deep-rgb: 32, 65, 58;
+
+  --green-light: #3b5f57;
+  --green-light-rgb: 59, 95, 87;
+
+  --accent: #E58A1F;
+  --accent-rgb: 229, 138, 31;
+
+  --white: #ffffff;
+  --white-rgb: 255, 255, 255;
+
+  /* Glassmorphism */
+  --glass-bg: rgba(255, 255, 255, 0.55);
+  --glass-border: rgba(var(--green-deep-rgb), 0.12);
+  --glass-shadow: 0 12px 30px rgba(0, 0, 0, 0.04);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ===== Premium Textured Background ===== */
+html,
+body,
+#root {
+  min-height: 100vh;
+  width: 100%;
+
+  /* Base beige gradient */
+  background:
+    linear-gradient(180deg, var(--beige-light), var(--beige-medium), var(--beige-dark)),
+
+    /* Soft grain texture */
+    radial-gradient(circle, rgba(0, 0, 0, 0.025) 1px, transparent 1px);
+
+  background-size:
+    cover,
+    6px 6px;
+
+  font-family: "Segoe UI", system-ui, sans-serif;
+  color: var(--green-deep);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.dropdown-container {
+  position: relative;
+}
+
+.services-label {
+  color: white;
+  /* Kept as white for contrast if needed, or check context */
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.dropdown-menu {
+  position: absolute;
+  top: 30px;
+  left: 0;
+  background: #1e293b;
+  /* Provide instruction or keep specific dark for dropdown? Assuming kept for now or should be deep green? */
+  /* Changing to deep green to match theme */
+  background: var(--green-deep);
+  border-radius: 6px;
+  min-width: 180px;
+  display: none;
+  flex-direction: column;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+  animation: dropdownFade 0.3s ease forwards;
+}
+
+.dropdown-menu a {
+  padding: 12px 20px;
+  color: var(--white);
+  text-decoration: none;
+  display: block;
+}
+
+.dropdown-menu a:hover {
+  background: rgba(255, 255, 255, 0.1);
+  /* Subtle hover */
+}
+
+.dropdown-container:hover .dropdown-menu {
+  display: flex;
+}
+
+@keyframes dropdownFade {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
